@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Echo AI</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Sidebar background -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-top">
+
+      <div class="brand">
+        <div class="brand-icon">E</div>
+        <span>Echo AI</span>
+      </div>
+
+      <button class="icon-btn close-btn" id="closeSidebar" aria-label="Close sidebar">
+        ✕
+      </button>
+
+    </div>
+
+    <button class="new-chat-btn" id="newChatBtn">
+      <span>＋</span> New Chat
+    </button>
+
+    <nav class="navigation">
+
+      <a href="#" class="nav-item active" data-page="chat">
+        <span>◈</span> Chat
+      </a>
+
+      <a href="#" class="nav-item" data-page="api">
+        <span>⌘</span> API
+      </a>
+
+      <a href="#" class="nav-item" data-page="community">
+        <span>◎</span> Community
+      </a>
+
+    </nav>
+
+    <div class="history-section">
+
+      <p class="section-label">RECENT CHATS</p>
+
+      <p class="empty-history" id="emptyHistory">
+        No conversations yet
+      </p>
+
+      <div id="historyList"></div>
+
+    </div>
+
+    <div class="sidebar-bottom">
+
+      <div class="upgrade-card">
+        <div class="upgrade-icon">✦</div>
+
+        <h3>Upgrade your experience</h3>
+
+        <p>Unlock more possibilities with Echo AI.</p>
+
+        <button id="upgradeBtn">Explore plans</button>
+      </div>
+
+      <!-- User profile -->
+      <div class="profile">
+
+        <div class="avatar">
+          <img src="img/sathish.jpg.jpeg" alt="Sathish profile">
+        </div>
+
+        <div class="profile-info">
+          <strong class="profile-name">Created By Sathish</strong>
+          <span>Free plan</span>
+        </div>
+
+        <button class="profile-menu" aria-label="Profile options">
+          •••
+        </button>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+
+    <!-- Top navigation -->
+    <header class="topbar">
+
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open sidebar">
+        ☰
+      </button>
+
+      <div class="topbar-title">Echo AI</div>
+
+      <button class="icon-btn theme-btn" id="themeBtn" aria-label="Toggle theme">
+        ☼
+      </button>
+
+    </header>
+
+    <!-- Chat area -->
+    <section class="chat-area" id="chatArea">
+
+      <!-- Welcome screen -->
+      <div class="welcome-section" id="welcomeSection">
+
+        <div class="welcome-logo">E</div>
+
+        <p class="welcome-small">YOUR AI ASSISTANT</p>
+
+        <h1>Welcome to <span>Echo AI</span></h1>
+
+        <h2>How can I assist you?</h2>
+
+        <p class="welcome-description">
+          Ask anything, explore ideas, or get help with your next big project.
+        </p>
+
+        <!-- Suggestions -->
+        <div class="suggestion-grid">
+
+          <button class="suggestion-card" data-prompt="Explain a difficult topic in simple words">
+
+            <span class="suggestion-icon purple">✧</span>
+
+            <strong>Learn something</strong>
+
+            <small>Explain difficult topics simply</small>
+
+          </button>
+
+          <button class="suggestion-card" data-prompt="Help me write something creative">
+
+            <span class="suggestion-icon blue">✎</span>
+
+            <strong>Write something</strong>
+
+            <small>Create ideas and content</small>
+
+          </button>
+
+          <button class="suggestion-card" data-prompt="Help me write and debug code">
+
+            <span class="suggestion-icon green">&lt;/&gt;</span>
+
+            <strong>Write code</strong>
+
+            <small>Build and debug projects</small>
+
+          </button>
+
+          <button class="suggestion-card" data-prompt="Give me some creative ideas">
+
+            <span class="suggestion-icon orange">✦</span>
+
+            <strong>Brainstorm ideas</strong>
+
+            <small>Discover new possibilities</small>
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Messages -->
+      <div class="messages-container" id="messagesContainer"></div>
+
+    </section>
+
+    <!-- Message input -->
+    <footer class="composer-area">
+
+      <div class="composer" id="composer">
+
+        <textarea
+          id="messageInput"
+          rows="1"
+          placeholder="Message Echo AI..."
+          aria-label="Write a message"
+        ></textarea>
+
+        <div class="composer-toolbar">
+
+          <div class="composer-left">
+
+            <button class="tool-btn" id="attachBtn" title="Attach file">
+              ＋
+            </button>
+
+            <button class="model-btn" id="modelBtn">
+              ✦ Echo AI <span>⌄</span>
+            </button>
+
+          </div>
+
+          <div class="composer-right">
+
+            <button class="tool-btn voice-btn" id="voiceBtn" title="Voice input">
+              ♩
+            </button>
+
+            <button class="send-btn" id="sendBtn" title="Send message">
+              ↑
+            </button>
+
+          </div>
+
+        </div>
+
+        <input type="file" id="fileInput" hidden>
+
+      </div>
+
+      <p class="disclaimer">
+        Echo AI can make mistakes. Check important information.
+      </p>
+
+    </footer>
+
+  </main>
+
+  <!-- Notifications -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
